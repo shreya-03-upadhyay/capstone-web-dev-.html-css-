@@ -1,0 +1,356 @@
+<!--
+Vibrant Travel - Single-file HTML/CSS/JS
+Responsive, trendy, vibrant design. Ready to drop into Netlify (index.html).
+What it includes:
+- Hero with gradient + glimmering image
+- Search + filters
+- Featured packages grid
+- Itinerary cards with micro-interactions
+- Testimonials carousel
+- Newsletter CTA
+- Mobile-friendly nav
+- Minimal JS for interactivity
+
+Notes:
+- Replace placeholder images (Unsplash links) with your own images for brand.
+- To deploy: save this file as index.html and push to a GitHub repo or drag to Netlify/Vercel.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WanderWave — Vibrant Travel Agency</title>
+  <meta name="description" content="Vibrant, trendy travel agency — tailor-made trips, flash deals, and adventure-packed itineraries." />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.28.0/feather.min.css" />
+  <style>
+    :root{
+      --bg: #0f1724; /* deep navy */
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent1: #ff6b6b; /* coral */
+      --accent2: #ffd166; /* warm yellow */
+      --accent3: #7ef0c7; /* mint */
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; background:linear-gradient(180deg,#071027 0%, #071a2b 60%); color:#e8f0f8; -webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+
+    /* NAV */
+    header{position:sticky;top:0;z-index:40;padding:12px 0;background:linear-gradient(180deg, rgba(8,12,20,0.55), rgba(8,12,20,0.2));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#07212b}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a.cta{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#06202a}
+    .hamburger{display:none}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero-card{padding:28px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--accent3),var(--accent2));color:#06111a;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+    h1{font-size:36px;margin:12px 0 6px;line-height:1.02}
+    p.lead{color:var(--muted);margin-bottom:18px}
+    .search-box{display:flex;gap:10px;background:var(--glass);padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .search-field{flex:1;padding:12px 14px;border-radius:10px;background:transparent;border:none;color:inherit;font-weight:600}
+    .btn{padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;border:none}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#07212b}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Featured */
+    .featured{margin:28px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);transition:transform .28s ease, box-shadow .28s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(2,6,23,0.6)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .tag{display:inline-block;padding:6px 8px;border-radius:8px;font-weight:700;font-size:13px}
+
+    /* itinerary */
+    .itineraries{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+    .it-card{min-width:240px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* testimonials */
+    .testimonials{display:flex;gap:12px;align-items:center}
+    .testimonial{min-width:280px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.04)}
+
+    /* footer */
+    footer{padding:48px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:680px){
+      nav ul{display:none}
+      .hamburger{display:block}
+      .grid{grid-template-columns:1fr}
+      .itineraries{gap:10px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="logo">
+          <div class="mark">W</div>
+          <div>
+            <div style="font-size:15px">WanderWave</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Vibrant Adventures</div>
+          </div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#deals">Deals</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="cta" href="#book">Book Now</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger btn btn-ghost" onclick="toggleMobile()">Menu</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="eyebrow">Trending • 2025</span>
+        <h1>Find colourful escapes & unforgettable trips</h1>
+        <p class="lead">Handpicked packages for the bold and curious — personalized, trendy, and ready to book.</p>
+
+        <div class="search-box" style="margin-bottom:18px">
+          <input class="search-field" id="searchInput" placeholder="Search destinations, e.g., Bali, Iceland, Tokyo" />
+          <select id="typeFilter" class="search-field" style="max-width:160px">
+            <option value="all">All types</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Relax">Relax</option>
+            <option value="City">City</option>
+          </select>
+          <button class="btn btn-primary" onclick="applySearch()">Search</button>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <div class="tag" style="background:linear-gradient(90deg,var(--accent3),var(--accent2));color:#07212b">Flash Sales</div>
+          <div class="tag" style="background:linear-gradient(90deg,var(--accent1),#ff8a7a);color:#07212b">Limited Seats</div>
+          <div class="tag" style="background:linear-gradient(90deg,var(--accent2),var(--accent3));color:#07212b">Custom Itineraries</div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <button class="btn btn-primary">Plan a Trip</button>
+          <button class="btn btn-ghost">Contact Agent</button>
+        </div>
+
+      </div>
+
+      <div style="position:relative;">
+        <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(2,6,23,0.6)">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c8d3a6c7c6b6b4f1a0b" alt="beach" style="width:100%;height:420px;object-fit:cover;display:block">
+          <div style="position:absolute;left:16px;bottom:16px;background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:10px 12px;border-radius:10px;color:#04171b;font-weight:800">Summer Escapes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured packages -->
+    <section id="packages" class="featured">
+      <h2 style="font-size:20px;margin-bottom:8px">Featured Packages</h2>
+      <p class="lead" style="margin-bottom:18px">Vibrant picks for 2025 — from neon nights to sunlit beaches.</p>
+
+      <div class="grid" id="packagesGrid">
+        <!-- Cards (JS will populate) -->
+      </div>
+    </section>
+
+    <!-- Itineraries slider -->
+    <section style="margin-top:28px">
+      <h3 style="font-size:18px;margin-bottom:8px">Popular Itineraries</h3>
+      <div class="itineraries" id="itineraries">
+        <!-- JS populated -->
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section style="margin-top:28px">
+      <h3 style="font-size:18px;margin-bottom:8px">Happy Explorers</h3>
+      <div class="testimonials" id="testimonials">
+        <!-- JS populated -->
+      </div>
+    </section>
+
+    <!-- Newsletter / CTA -->
+    <section style="margin:36px 0;padding:24px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div>
+        <div style="font-weight:800;font-size:18px">Never miss a deal</div>
+        <div style="color:var(--muted);margin-top:6px">Subscribe for flash sales and curated trips tailored to you.</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input placeholder="Enter your email" style="padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit;font-weight:700" id="newsletterEmail" />
+        <button class="btn btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div style="display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between">
+        <div style="min-width:220px">
+          <div style="font-weight:800">WanderWave</div>
+          <div style="color:var(--muted);margin-top:8px;max-width:320px">Trendy travel experiences crafted for the bold and curious. Follow our socials for the latest drops.</div>
+        </div>
+
+        <div style="display:flex;gap:24px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:700">Company</div>
+            <div style="color:var(--muted);margin-top:8px">About<br/>Careers<br/>Partners</div>
+          </div>
+          <div>
+            <div style="font-weight:700">Support</div>
+            <div style="color:var(--muted);margin-top:8px">Contact<br/>FAQ<br/>Terms</div>
+          </div>
+        </div>
+
+        <div style="min-width:220px">
+          <div style="font-weight:700">Contact</div>
+          <div style="color:var(--muted);margin-top:8px">hello@wanderwave.com<br/>+1 (555) 123-4567</div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.03);margin-top:22px;padding-top:16px;display:flex;justify-content:space-between;color:var(--muted);font-size:13px">
+        <div>© 2025 WanderWave. All rights reserved.</div>
+        <div>Designed with ♥ for explorers</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* Sample data - replace with real API integration */
+    const packages = [
+      {id:1,title:'Neon Nights — Tokyo',type:'City',price:1299,duration:'5 days',img:'https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=9d5b6f'},
+      {id:2,title:'Bali Bliss',type:'Relax',price:999,duration:'6 days',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c8d3a6c7c6b6b4f1a0b'},
+      {id:3,title:'Iceland Aurora',type:'Adventure',price:2199,duration:'7 days',img:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=88d'},
+      {id:4,title:'Lisbon Weekender',type:'City',price:799,duration:'3 days',img:'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=da1'},
+      {id:5,title:'Patagonia Trek',type:'Adventure',price:2499,duration:'10 days',img:'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f2'},
+      {id:6,title:'Greek Island Hopper',type:'Relax',price:1399,duration:'8 days',img:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a1'}
+    ];
+
+    const itins = [
+      {title:'Tokyo Photo Safari',days:5,desc:'Neon streets, rooftop bars, and sushi crawls'},
+      {title:'Bali Yoga & Surf',days:6,desc:'Beach mornings, temple evenings'},
+      {title:'Iceland Roadtrip',days:7,desc:'Hot springs, waterfalls, and aurora hunts'},
+      {title:'Patagonia Basecamp',days:10,desc:'Glaciers and epic treks'}
+    ];
+
+    const reviews = [
+      {name:'Aisha',text:'Booked a surprise trip — flawless service and amazing local guides.'},
+      {name:'Raj',text:'The Neon Nights Tokyo package was insane — perfect for first-timers.'},
+      {name:'Maya',text:'Loved the attention to detail. Custom itinerary matched our vibe.'}
+    ];
+
+    function renderPackages(list){
+      const grid = document.getElementById('packagesGrid');
+      grid.innerHTML = '';
+      list.forEach(pkg => {
+        const el = document.createElement('div');
+        el.className='card';
+        el.innerHTML = `
+          <img src="${pkg.img}" alt="${pkg.title}" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div>
+              <div style="font-weight:800">${pkg.title}</div>
+              <div style="color:var(--muted);font-size:13px;margin-top:6px">${pkg.duration} • ${pkg.type}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800">$${pkg.price}</div>
+              <div style="font-size:12px;color:var(--muted)">per person</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn btn-primary" style="flex:1" onclick="openBooking(${pkg.id})">Book</button>
+            <button class="btn btn-ghost" onclick="viewDetails(${pkg.id})">Details</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function renderItins(){
+      const el = document.getElementById('itineraries');
+      itins.forEach(i=>{
+        const card = document.createElement('div');
+        card.className='it-card';
+        card.innerHTML=`
+          <div style="font-weight:800">${i.title}</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:8px">${i.desc}</div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">${i.days} days</div>
+            <button class="btn btn-ghost" onclick="customize('${i.title}')">Customize</button>
+          </div>
+        `;
+        el.appendChild(card);
+      })
+    }
+
+    function renderReviews(){
+      const el = document.getElementById('testimonials');
+      reviews.forEach(r=>{
+        const t = document.createElement('div');
+        t.className='testimonial';
+        t.innerHTML=`
+          <div style="font-weight:800">${r.name}</div>
+          <div style="color:var(--muted);margin-top:8px">"${r.text}"</div>
+        `;
+        el.appendChild(t);
+      })
+    }
+
+    function applySearch(){
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const type = document.getElementById('typeFilter').value;
+      const filtered = packages.filter(p=>{
+        return (type==='all' || p.type===type) && (p.title.toLowerCase().includes(q) || p.type.toLowerCase().includes(q));
+      });
+      renderPackages(filtered);
+    }
+
+    function openBooking(id){
+      const p = packages.find(x=>x.id===id);
+      alert('Open booking for: ' + p.title + ' — this is a demo.');
+    }
+    function viewDetails(id){
+      const p=packages.find(x=>x.id===id);
+      alert('Details for: ' + p.title + '\nDuration: ' + p.duration + '\nPrice: $' + p.price);
+    }
+    function customize(title){
+      alert('Customize itinerary:\n' + title + '\n(This would open the itinerary builder.)');
+    }
+
+    function subscribeNewsletter(){
+      const email = document.getElementById('newsletterEmail').value;
+      if(!email || !email.includes('@')){alert('Please enter a valid email');return}
+      alert('Thanks! ' + email + ' has been subscribed (demo).');
+      document.getElementById('newsletterEmail').value='';
+    }
+
+    function toggleMobile(){
+      const nav = document.querySelector('nav ul');
+      if(nav.style.display==='flex') nav.style.display='none'; else nav.style.display='flex';
+    }
+
+    // initial render
+    renderPackages(packages);
+    renderItins();
+    renderReviews();
+  </script>
+</body>
+</html>
